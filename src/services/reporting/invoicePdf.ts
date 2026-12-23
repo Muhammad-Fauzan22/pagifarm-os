@@ -2,6 +2,7 @@ import { SLOGAN } from '@/domain/brand';
 import type { jsPDF as JsPdf } from 'jspdf';
 import type { CellDef, RowInput } from 'jspdf-autotable';
 import type { InvoiceDocument } from '@/domain/invoiceDocument';
+import { buildInvoiceTable, defaultLayout, layoutBenefits, layoutNotes, type InvoiceLayout, type TableCell, type TableRow } from '@/domain/invoiceLayout';
 import { formatCurrency } from '@/utils/format';
 
 type Rgb = [number, number, number];
@@ -10,7 +11,8 @@ const INK: Rgb = [23, 43, 33], MUTED: Rgb = [92, 108, 98], LINE: Rgb = [205, 219
 const M = 15, BOTTOM = 18;
 
 /** PDF A4 vektor: teks dapat dipilih, header tabel berulang, blok total tidak terpotong. */
-export async function renderInvoicePdf(model: InvoiceDocument, logo?: string): Promise<JsPdf> {
+export async function renderInvoicePdf(model: InvoiceDocument, logo?: string, layout: InvoiceLayout = defaultLayout()): Promise<JsPdf> {
+  const benefits = layoutBenefits(model, layout), notes = layoutNotes(model, layout);
   const { jsPDF } = await import('jspdf');
   const { default: autoTable } = await import('jspdf-autotable');
   const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
@@ -51,24 +53,21 @@ export async function renderInvoicePdf(model: InvoiceDocument, logo?: string): P
   };
   y = Math.max(block('Ditagihkan kepada', model.billedTo, M), block('Data invoice', [...model.meta, ['Status bayar', model.statusLabel]], M + colW + 8)) + 3;
 
-  // Rincian item
-  const body: RowInput[] = []; let no = 0;
-  const band = (content: string, align: 'left' | 'right'): CellDef => ({ content, colSpan: 6, styles: { fillColor: SOFT, textColor: DARK, fontStyle: 'bold', halign: align } });
-  for (const section of model.sections) {
-    if (section.heading) body.push([band(section.heading, 'left')]);
-    for (const row of section.rows) body.push([String(++no), row.detail ? row.name + '\n' + row.detail : row.name, row.unit, row.quantity, row.unitPrice, row.subtotal]);
-    if (section.subtotalIdr !== undefined) body.push([band('Total pesanan ' + formatCurrency(section.subtotalIdr), 'right')]);
-  }
-  if (!no) body.push([{ content: 'Rincian item tidak tersedia untuk faktur ini.', colSpan: 6, styles: { halign: 'center', textColor: MUTED } }]);
+  // Rincian item: tabel yang sama dengan pratinjau dan file Word
+  const table = buildInvoiceTable(model, layout, inner);
+  const cell = (c: TableCell, kind: TableRow['kind']): CellDef => ({
+    content: c.text, colSpan: c.span,
+    styles: { halign: c.align, fontStyle: c.bold ? 'bold' : 'normal', ...(kind === 'band' ? { fillColor: SOFT, textColor: DARK } : kind === 'empty' ? { textColor: MUTED } : {}) },
+  });
+  const body: RowInput[] = table.body.map(row => row.cells.map(c => cell(c, row.kind)));
   autoTable(doc, {
     startY: y,
-    head: [['No', 'Item', 'Satuan', 'Qty', 'Harga', 'Subtotal']],
+    head: [table.head.map(h => ({ content: h.label, styles: { halign: h.align } }))],
     body, theme: 'grid', showHead: 'everyPage', rowPageBreak: 'avoid',
     margin: { left: M, right: M, top: 18, bottom: BOTTOM + 2 },
     styles: { font: 'helvetica', fontSize: 9, cellPadding: 2.2, textColor: INK, lineColor: LINE, lineWidth: 0.15, overflow: 'linebreak', valign: 'middle' },
     headStyles: { fillColor: DARK, textColor: [255, 255, 255], fontStyle: 'bold' },
-    columnStyles: { 0: { cellWidth: 11, halign: 'center' }, 2: { cellWidth: 25 }, 3: { cellWidth: 19, halign: 'right' }, 4: { cellWidth: 29, halign: 'right' }, 5: { cellWidth: 32, halign: 'right' } },
-    didParseCell: ({ section, column, cell }) => { if (section === 'head' && column.index >= 3) cell.styles.halign = 'right'; },
+    columnStyles: Object.fromEntries(table.head.map((h, i) => [i, h.key === 'item' ? { halign: h.align } : { cellWidth: h.width, halign: h.align }])),
   });
   y = lastY() + 5;
 
@@ -86,8 +85,8 @@ export async function renderInvoicePdf(model: InvoiceDocument, logo?: string): P
   }
   y += 8;
 
-  if (model.benefits.length) {
-    const cells = model.benefits.map(b => wrap(b, colW - 8)), rows: string[][][] = [];
+  if (benefits.length) {
+    const cells = benefits.map(b => wrap(b, colW - 8)), rows: string[][][] = [];
     for (let i = 0; i < cells.length; i += 2) rows.push(cells.slice(i, i + 2));
     const rowH = (row: string[][]) => Math.max(...row.map(c => c.length)) * 4.2 + 1.8;
     ensure(6 + rowH(rows[0]));
@@ -106,16 +105,18 @@ export async function renderInvoicePdf(model: InvoiceDocument, logo?: string): P
 
   // Pembayaran dan tanda tangan tetap bersama
   font(9);
-  const left = [model.dueLabel, ...model.paymentLines, ...model.notes].filter(Boolean).flatMap(t => wrap(t, inner - 70));
+  const left = [model.dueLabel, ...model.paymentLines, ...notes].filter(Boolean).flatMap(t => wrap(t, inner - 70));
   ensure(Math.max(36, left.length * 4.4 + 8));
   if (left.length) {
     font(8.5, GREEN, true); doc.text('DETAIL PEMBAYARAN', M, y);
     left.forEach((line, i) => { font(9); doc.text(line, M, y + 5.5 + i * 4.4); });
   }
   const sx = M + inner - 55;
-  font(9); doc.text('Hormat kami,', sx, y);
-  doc.setDrawColor(...MUTED); doc.setLineWidth(0.2); doc.line(sx, y + 25, M + inner, y + 25);
-  font(9, INK, true); doc.text(wrap(model.signer, 55), sx, y + 30);
+  if (layout.showSignature) {
+    font(9); doc.text('Hormat kami,', sx, y);
+    doc.setDrawColor(...MUTED); doc.setLineWidth(0.2); doc.line(sx, y + 25, M + inner, y + 25);
+    font(9, INK, true); doc.text(wrap(model.signer, 55), sx, y + 30);
+  }
 
   const pages = doc.getNumberOfPages();
   for (let page = 1; page <= pages; page++) {

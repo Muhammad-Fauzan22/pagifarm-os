@@ -1,4 +1,14 @@
 # QA REPORT
+## 26 Desember 2026 | feature/invoice-builder-2.3.1 (Invoice Builder di atas 2.3.1)
+| Pemeriksaan | Hasil |
+|---|---|
+| typecheck, lint, build:edge | LULUS, kecuali `areaLabels.ts` butuh paket `qrcode` yang belum terpasang di mesin uji |
+| Unit/regresi | LULUS, 477 tes di 79 file; `meja_qr.test.tsx` tidak berjalan karena `qrcode` belum terpasang |
+| Word 60 item dengan kolom berganti nama dan sel gabungan, dibuka LibreOffice, dilihat | LULUS (3 halaman, header berulang, "Halaman X dari Y", slogan) |
+| Nilai invoice tidak berubah oleh tata letak, hak template/draf, versi template | LULUS (unit) |
+| Bundle Edge | BERUBAH, perlu deploy (staging lalu produksi atas izin) |
+| Layar editor di browser, HP, Microsoft Word asli, staging setelah deploy Edge | BELUM DIUJI |
+
 ## 23 Desember 2026 | feature/invoice-builder
 | Pemeriksaan | Hasil |
 |---|---|

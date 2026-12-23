@@ -37,6 +37,13 @@ Baseline: commit "chore: baseline PagiFarm OS v2.2.5 Batch35" di main lokal. Riw
 - Batasan: cadangan harian berada di database yang sama; salinan luar harus diunduh Pemilik. Isi website (CMS) dan akun masuk Supabase Auth tidak ikut.
 - `npm run qa:cadangan` menguji SQL di Postgres sementara (PGlite, `PF_PGLITE_MODULE`).
 
+## Invoice Builder lanjutan di atas 2.3.1 (branch `feature/invoice-builder-2.3.1`, 26 Des, BELUM tayang)
+- Dipindahkan dari `feature/invoice-builder-lanjutan` (dasar 2.2.10) ke `feature/invoice-builder` a4911ef. Teks "PagiFarm" di aplikasi menjadi "Pagi Farm" (commit tersendiri); nama kode, database lokal, nama berkas ekspor, dan isi awal website (`isi/awal.json`, mengikuti Instagram) tidak diubah.
+- `src/domain/invoiceLayout.ts`: tata letak tabel (kolom tampil/judul/lebar/urutan, baris tambahan biasa atau judul, gabung dan pisah sel, fasilitas, catatan tambahan, tanda tangan, urungkan 50 langkah). Angka resmi tidak bisa diubah; kolom Item dan Subtotal wajib tampil.
+- Dua alat berdampingan di menu baris Piutang: "Atur isi, unduh Word" (`InvoiceEditorDialog`, teks judul/item/catatan/penanda tangan, template teks di `worktables.invoiceTemplates`) dan "Atur tabel dan kolom" (`InvoiceBuilderDialog`, template tata letak berversi di `settings.invoiceLayoutTemplates`, draf per invoice di `settings.invoiceLayoutDrafts`, perintah `saveInvoiceLayoutTx`, hanya Pemilik/Manajer untuk template).
+- Semua unduhan (PDF, Word, kirim WhatsApp, cetak dari Penjualan/Pelatihan) memakai tata letak tersimpan: draf invoice, lalu template bawaan jenisnya, lalu bawaan. Word kini punya kaki halaman "Halaman X dari Y".
+- PERLU deploy Edge sebelum frontend ini tayang (`server/api.mjs`: perintah baru dan dua kolom pengaturan).
+
 ## Belum selesai
 - Beranda di laptop masih lebih dari 5 layar (batas skrip); peringatan sengaja tidak dipangkas. Di HP grafik dibuka lewat tombol, dan Monitoring memakai tabel bersama.
 - Feedback visual Najwa.

@@ -4,6 +4,7 @@ import {writeAuditLog} from './engine';
 import {hasPermission,type Permission} from '@/domain/policies';
 import {bookingSchema,bookingTotal,trainingPackageSchema,mappingSchema,compatibleAccount,paymentMethods,type BookingInput,type PaymentMapping,type TrainingPackage,money} from '@/domain/commercialWorkflow';
 import {invoiceNumberFor,invoiceProfileSchema,type InvoiceProfile} from '@/domain/invoicePayment';
+import {invoiceLayoutSchema,invoiceTemplateSchema,MAX_DRAFTS,MAX_TEMPLATES,type InvoiceLayout,type InvoiceLayoutDraft,type InvoiceTemplate} from '@/domain/invoiceLayout';
 import {getJakartaToday} from '@/utils/format';
 import type {Invoice,StaffProfile,TrainingEvent} from '@/types/entities';
 const need=(a:StaffProfile,p:Permission)=>{if(!a.isActive||a.mustChangePassword||!hasPermission(a.role,p,!!a.financeDelegated,a.permissionOverrides))throw Error('Akses ditolak.');};
@@ -17,6 +18,49 @@ export async function setInvoiceProfileTx(input:{expectedUpdatedAt:string;profil
  if(!actor.isActive||actor.mustChangePassword||actor.role!=='OWNER')throw Error('Hanya Pemilik yang dapat mengganti rekening invoice.');
  const v=z.strictObject({expectedUpdatedAt:stamp,profile:invoiceProfileSchema}).parse(input);
  return db.transaction('rw',[db.settings,db.auditLogs],async()=>{const s=await db.settings.toCollection().first();if(!s||s.updatedAt!==v.expectedUpdatedAt)throw Error('Pengaturan berubah. Muat ulang.');await db.settings.update(s.id,{invoiceProfile:v.profile,updatedAt:next(s.updatedAt)});await writeAuditLog(actor,'INVOICE_PROFILE','settings',s.id,'Rekening invoice: '+v.profile.bankName+' '+v.profile.accountNumber+' a.n. '+v.profile.accountHolder);});
+}
+export type InvoiceLayoutAction=
+ |{type:'saveDraft';invoiceId:string;layout:InvoiceLayout;templateId?:string;templateVersion?:number}
+ |{type:'deleteDraft';invoiceId:string}
+ |{type:'saveTemplate';templateId:string;name:string;layout:InvoiceLayout;defaultFor:InvoiceTemplate['defaultFor'];expectedVersion?:number}
+ |{type:'deleteTemplate';templateId:string};
+const layoutActionSchema=z.discriminatedUnion('type',[
+ z.strictObject({type:z.literal('saveDraft'),invoiceId:key,layout:invoiceLayoutSchema,templateId:z.string().max(60).optional(),templateVersion:z.number().int().min(1).optional()}),
+ z.strictObject({type:z.literal('deleteDraft'),invoiceId:key}),
+ z.strictObject({type:z.literal('saveTemplate'),templateId:z.string().min(1).max(60),name:z.string().trim().min(2,'Isi nama template.').max(60),layout:invoiceLayoutSchema,defaultFor:invoiceTemplateSchema.shape.defaultFor,expectedVersion:z.number().int().min(1).optional()}),
+ z.strictObject({type:z.literal('deleteTemplate'),templateId:z.string().min(1).max(60)}),
+]);
+/** Tata letak invoice: hanya tampilan. Nilai transaksi, nomor, dan pembayaran tidak pernah diubah di sini. */
+export async function saveInvoiceLayoutTx(input:{expectedUpdatedAt:string;action:InvoiceLayoutAction},actor:StaffProfile){
+ const v=z.strictObject({expectedUpdatedAt:stamp,action:layoutActionSchema}).parse(input),a=v.action;
+ const template=a.type==='saveTemplate'||a.type==='deleteTemplate';
+ if(template){if(!actor.isActive||actor.mustChangePassword||(actor.role!=='OWNER'&&actor.role!=='MANAGER'))throw Error('Hanya Pemilik atau Manajer yang dapat mengubah template invoice.');}
+ else if(!['sales.manage','receivables.manage','training.manage'].some(p=>hasPermission(actor.role,p as Permission,!!actor.financeDelegated,actor.permissionOverrides))||!actor.isActive||actor.mustChangePassword)throw Error('Akses ditolak.');
+ return db.transaction('rw',[db.settings,db.invoices,db.auditLogs],async()=>{
+  const s=await db.settings.toCollection().first();if(!s||s.updatedAt!==v.expectedUpdatedAt)throw Error('Pengaturan berubah. Muat ulang lalu ulangi.');
+  const when=next(s.updatedAt),templates=[...(s.invoiceLayoutTemplates??[])],drafts:Record<string,InvoiceLayoutDraft>={...(s.invoiceLayoutDrafts??{})};
+  let note='';
+  if(a.type==='saveDraft'){
+   const inv=await db.invoices.get(a.invoiceId);if(!inv)throw Error('Invoice tidak ditemukan.');
+   drafts[a.invoiceId]={layout:a.layout,templateId:a.templateId,templateVersion:a.templateVersion,updatedAt:when,updatedBy:actor.fullName};
+   const keys=Object.keys(drafts).sort((x,y)=>drafts[x].updatedAt.localeCompare(drafts[y].updatedAt));
+   while(keys.length>MAX_DRAFTS)delete drafts[keys.shift()!];
+   note='Tata letak invoice '+inv.invoiceNumber+' disimpan.';
+  }else if(a.type==='deleteDraft'){delete drafts[a.invoiceId];note='Tata letak khusus invoice dihapus.';}
+  else if(a.type==='saveTemplate'){
+   const i=templates.findIndex(t=>t.id===a.templateId),old=templates[i];
+   if(old&&a.expectedVersion!==old.version)throw Error('Template sudah diubah orang lain. Muat ulang lalu ulangi.');
+   if(!old&&templates.length>=MAX_TEMPLATES)throw Error('Paling banyak '+MAX_TEMPLATES+' template.');
+   if(templates.some(t=>t.id!==a.templateId&&t.name.toLowerCase()===a.name.toLowerCase()))throw Error('Nama template sudah dipakai.');
+   const saved:InvoiceTemplate={id:a.templateId,name:a.name,version:(old?.version??0)+1,defaultFor:a.defaultFor,layout:a.layout,updatedAt:when,updatedBy:actor.fullName};
+   // Satu jenis invoice hanya punya satu template bawaan.
+   for(let k=0;k<templates.length;k++)if(templates[k].id!==a.templateId)templates[k]={...templates[k],defaultFor:templates[k].defaultFor.filter(x=>!a.defaultFor.includes(x))};
+   if(old)templates[i]=saved;else templates.push(saved);
+   note='Template invoice '+a.name+' versi '+saved.version+' disimpan.';
+  }else{const i=templates.findIndex(t=>t.id===a.templateId);if(i<0)throw Error('Template tidak ditemukan.');note='Template invoice '+templates[i].name+' dihapus.';templates.splice(i,1);}
+  await db.settings.update(s.id,{invoiceLayoutTemplates:templates,invoiceLayoutDrafts:drafts,updatedAt:when});
+  await writeAuditLog(actor,'INVOICE_LAYOUT','settings',s.id,note);
+ });
 }
 export async function setPaymentMappingTx(input:{expectedUpdatedAt:string;mapping:PaymentMapping},actor:StaffProfile){
  need(actor,'finance.manage');const v=z.strictObject({expectedUpdatedAt:stamp,mapping:mappingSchema}).parse(input);

@@ -735,6 +735,8 @@ export interface AuditLog {
 
 export interface AppSettings {
   invoiceProfile?: import("@/domain/invoicePayment").InvoiceProfile;
+  invoiceLayoutTemplates?: import("@/domain/invoiceLayout").InvoiceTemplate[];
+  invoiceLayoutDrafts?: Record<string, import("@/domain/invoiceLayout").InvoiceLayoutDraft>;
   paymentMapping?: import("@/domain/commercialWorkflow").PaymentMapping;
   trainingPackages?: import("@/domain/commercialWorkflow").TrainingPackage[];
   id: string;
