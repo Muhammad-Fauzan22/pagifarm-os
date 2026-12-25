@@ -13,7 +13,7 @@ export interface PdfReportOptions {
 
 /**
  * Lazy-load jsPDF dan AutoTable agar bundle awal tetap ringan.
- * Ukuran A4 dengan identitas PagiFarm OS, pengulangan header tabel, dan penomoran halaman.
+ * Ukuran A4 dengan identitas Pagi Farm OS, pengulangan header tabel, dan penomoran halaman.
  */
 export async function exportToPdf(options: PdfReportOptions): Promise<void> {
   const { jsPDF } = await import('jspdf');
@@ -91,7 +91,7 @@ export async function exportToPdf(options: PdfReportOptions): Promise<void> {
       doc.setFontSize(7.5);
       doc.setTextColor(104, 121, 112);
       doc.text(
-        `PagiFarm OS · Halaman ${data.pageNumber} dari ${pageCount}`,
+        `Pagi Farm OS · Halaman ${data.pageNumber} dari ${pageCount}`,
         14,
         pageHeight-7
       );

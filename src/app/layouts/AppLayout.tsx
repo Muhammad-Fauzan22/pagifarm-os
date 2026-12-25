@@ -141,10 +141,10 @@ export const AppLayout: React.FC = () => {
       <aside className="hidden lg:flex lg:flex-col lg:w-[252px] lg:fixed lg:inset-y-0 bg-surface border-r border-line z-30 no-print">
         <div className="flex items-center gap-3 px-4 h-16 border-b border-line shrink-0">
           <div className="w-9 h-9 rounded-input bg-forest flex items-center justify-center shrink-0">
-            <img src="/assets/pagifarm-logo.webp" className="w-full h-full rounded-lg object-contain bg-white" alt="Logo PagiFarm" />
+            <img src="/assets/pagifarm-logo.webp" className="w-full h-full rounded-lg object-contain bg-white" alt="Logo Pagi Farm" />
           </div>
           <div className="min-w-0">
-            <div className="text-sm font-bold text-forest leading-tight truncate">PagiFarm OS</div>
+            <div className="text-sm font-bold text-forest leading-tight truncate">Pagi Farm OS</div>
             <div className="text-xs text-ink-muted leading-tight truncate">Bogor · Hidroponik</div>
           </div>
         </div>
@@ -237,7 +237,7 @@ export const AppLayout: React.FC = () => {
               <div className="text-xs text-ink-muted hidden sm:block">
                 {formatDateLong(getJakartaToday())} · Bogor
               </div>
-              <div className="text-sm font-semibold text-forest lg:hidden truncate">PagiFarm OS</div>
+              <div className="text-sm font-semibold text-forest lg:hidden truncate">Pagi Farm OS</div>
             </div>
           </div>
 
@@ -383,7 +383,7 @@ export const AppLayout: React.FC = () => {
         >
           <div className="w-[82vw] max-w-[300px] bg-surface h-full flex flex-col shadow-xl">
             <div className="flex items-center justify-between px-4 h-14 border-b border-line">
-              <span className="font-bold text-forest">Menu PagiFarm OS</span>
+              <span className="font-bold text-forest">Menu Pagi Farm OS</span>
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}

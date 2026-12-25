@@ -155,7 +155,7 @@ export function buildInvoiceDocument({ invoice, customer, orders = [], event, ki
   const notes: string[] = [];
   if (training && !booking && invoice.billingDescription) notes.push(invoice.billingDescription);
   if (invoice.notes) notes.push(invoice.notes);
-  if (!inactive && outstanding > 0) notes.push(`Mohon kirim bukti transfer ke admin PagiFarm${contactPhone ? ' (WA ' + contactPhone + ')' : ''} setelah melakukan pembayaran.`);
+  if (!inactive && outstanding > 0) notes.push(`Mohon kirim bukti transfer ke admin Pagi Farm${contactPhone ? ' (WA ' + contactPhone + ')' : ''} setelah melakukan pembayaran.`);
   return {
     kind,
     category: training ? 'Outing Class & Agro-Education' : 'Hydroponic Store',

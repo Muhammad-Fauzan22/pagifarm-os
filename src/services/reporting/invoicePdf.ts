@@ -124,6 +124,6 @@ export async function renderInvoicePdf(model: InvoiceDocument, logo?: string): P
     font(8.5, GREEN); doc.setFont('helvetica', 'italic'); doc.text(SLOGAN, width / 2, height - 9, { align: 'center' }); font(7.5, MUTED);
     doc.text(`Halaman ${page} dari ${pages}`, width - M, height - 9, { align: 'right' });
   }
-  doc.setProperties({ title: `${model.title} ${model.number}`, creator: 'PagiFarm OS' });
+  doc.setProperties({ title: `${model.title} ${model.number}`, creator: 'Pagi Farm OS' });
   return doc;
 }

@@ -4,7 +4,7 @@ import * as produce from '../src/repositories/local/trainingProduceEngine.ts';
 import * as workflow from '../src/repositories/local/commercialWorkflowEngine.ts';
 import {serveImage,mediaBase,previews} from './cmsMedia.mjs';
 import {batchSchema,formats,validateBatch} from '../src/domain/importBatch.ts';
-// Authoritative PagiFarm pilot API. In-memory transaction engine backed by a
+// Authoritative Pagi Farm pilot API. In-memory transaction engine backed by a
 // versioned PostgreSQL record. No browser-supplied actor, state or password hash.
 import { clientVersionAllowed } from '../src/domain/appRelease.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.98.0';
@@ -333,9 +333,9 @@ async function handle(req){
    }catch(e){for(const profile of created)await admin.auth.admin.deleteUser(profile.id);throw e;}
    return reply({created:created.map(u=>publicUser(u)),version:ver+1});
   }
-  const actor=await db.staff.get(identity.id);if(!actor?.isActive)fail('Akun tidak memiliki akses ke PagiFarm.',403);
+  const actor=await db.staff.get(identity.id);if(!actor?.isActive)fail('Akun tidak memiliki akses ke Pagi Farm.',403);
   const minimum=Deno.env.get('PF_MIN_CLIENT_VERSION');
-  if(!clientVersionAllowed(command,body.clientVersion,minimum))fail('Versi aplikasi sudah tidak didukung. Simpan draf, tutup seluruh jendela PagiFarm OS, lalu buka kembali untuk memperbarui.',426);
+  if(!clientVersionAllowed(command,body.clientVersion,minimum))fail('Versi aplikasi sudah tidak didukung. Simpan draf, tutup seluruh jendela Pagi Farm OS, lalu buka kembali untuk memperbarui.',426);
   if(command==='cmsPrepareImage'){
    if(actor.mustChangePassword)fail('Ganti kata sandi sementara terlebih dahulu.',403);
    requirePerm(actor,'cms.manage');
@@ -387,7 +387,7 @@ async function handle(req){
     await new Promise(done=>setTimeout(done,40*attempt+Math.random()*80));
     const fresh=await admin.from('pf_runtime_state').select('version,payload').eq('id',1).single();if(fresh.error)fail('Database belum siap.',503);
     base=fresh.data.version;current=fresh.data.payload;await hydrate(current);
-    by=await db.staff.get(identity.id);if(!by?.isActive)fail('Akun tidak memiliki akses ke PagiFarm.',403);
+    by=await db.staff.get(identity.id);if(!by?.isActive)fail('Akun tidak memiliki akses ke Pagi Farm.',403);
    }
   }
   if(body.version!==ver)fail('Data telah berubah. Perbarui halaman dan coba kembali.',409);

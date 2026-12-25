@@ -33,10 +33,10 @@ export const LoginPage: React.FC = () => {
       <Card className="w-full max-w-md space-y-6 pf-auth-card">
         <div className="flex flex-col items-center text-center space-y-2">
           <div className="w-24 h-24 rounded-2xl bg-white ring-1 ring-line flex items-center justify-center overflow-hidden">
-            <img src="/assets/pagifarm-logo.webp" className="w-full h-full object-contain" alt="Logo PagiFarm" />
+            <img src="/assets/pagifarm-logo.webp" className="w-full h-full object-contain" alt="Logo Pagi Farm" />
           </div>
           <div>
-            <h1 className="text-xl font-bold text-forest">PagiFarm OS{appEnv.appEnv==='staging'?' — STAGING':''}</h1>
+            <h1 className="text-xl font-bold text-forest">Pagi Farm OS{appEnv.appEnv==='staging'?' — STAGING':''}</h1>
             <p lang="en" className="text-sm italic text-forest">{SLOGAN}</p>
             <p className="mt-1 text-xs text-ink-muted">
               Sistem Manajemen Kebun Hidroponik Terintegrasi · Bogor
@@ -104,7 +104,7 @@ export const LoginPage: React.FC = () => {
           )}
 
           <Button type="submit" disabled={submitting} className="w-full justify-center py-2.5">
-            {submitting ? 'Memeriksa akun...' : 'Masuk ke PagiFarm OS'}
+            {submitting ? 'Memeriksa akun...' : 'Masuk ke Pagi Farm OS'}
           </Button>
         </form>
 

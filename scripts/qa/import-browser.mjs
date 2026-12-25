@@ -29,7 +29,7 @@ try{
  await page.goto(local+'/impor');
  await page.getByPlaceholder('nama@email.com').fill('qa@example.invalid');
  await page.getByPlaceholder('Masukkan kata sandi').fill('QA-only-isolated');
- await page.getByText('Masuk ke PagiFarm OS').click();
+ await page.getByText('Masuk ke Pagi Farm OS').click();
  await page.getByText('Terhubung',{exact:true}).first().waitFor({state:'visible'});
  const file=page.getByLabel('Pilih XLSX atau CSV');
  const save=page.getByRole('button',{name:'Simpan ke Supabase'});

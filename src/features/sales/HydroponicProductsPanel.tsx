@@ -29,7 +29,7 @@ export const HydroponicProductsPanel: React.FC = () => {
   const [rows, setRows] = useState<HydroProductSale[]>(() => loadRows());
   const [date, setDate] = useState(getJakartaToday());
   const [productName, setProductName] = useState('');
-  const [sourceName, setSourceName] = useState('PagiFarm');
+  const [sourceName, setSourceName] = useState('Pagi Farm');
   const [costIdr, setCostIdr] = useState('');
   const [revenueIdr, setRevenueIdr] = useState('');
 
@@ -49,7 +49,7 @@ export const HydroponicProductsPanel: React.FC = () => {
       id: `HY-${Date.now()}`,
       date,
       productName: productName.trim(),
-      sourceName: sourceName.trim() || 'PagiFarm',
+      sourceName: sourceName.trim() || 'Pagi Farm',
       costIdr: Math.max(0, Math.round(Number(costIdr) || 0)),
       revenueIdr: Math.max(0, Math.round(Number(revenueIdr) || 0)),
     };
@@ -82,7 +82,7 @@ export const HydroponicProductsPanel: React.FC = () => {
       <form onSubmit={handleAdd} className="grid grid-cols-1 sm:grid-cols-6 gap-2 items-end">
         <Input label="Tanggal" type="date" value={date} onChange={(e) => setDate(e.target.value)} required />
         <Input label="Produk" value={productName} onChange={(e) => setProductName(e.target.value)} placeholder="AB Mix / Netpot / Starterkit" required />
-        <Input label="Sumber Sayur / Revenue PF" value={sourceName} onChange={(e) => setSourceName(e.target.value)} placeholder="PagiFarm / Mitra" />
+        <Input label="Sumber Sayur / Revenue PF" value={sourceName} onChange={(e) => setSourceName(e.target.value)} placeholder="Pagi Farm / Mitra" />
         <Input label="Harga Beli (Rp)" type="number" min="0" value={costIdr} onChange={(e) => setCostIdr(e.target.value)} required />
         <Input label="Jumlah Jual (Rp)" type="number" min="0" value={revenueIdr} onChange={(e) => setRevenueIdr(e.target.value)} required />
         <Button type="submit"><Plus className="w-4 h-4" /> Tambah</Button>

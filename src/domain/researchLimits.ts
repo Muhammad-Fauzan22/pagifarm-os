@@ -3,7 +3,7 @@ import type {PageGuideEntry} from './dynamicOptions';
 import type {WaterSop} from './waterSop';
 
 /**
- * Titik awal dari panduan luar, bukan angka kebun PagiFarm (arahan Muhammad, 25 Des 2026). Berlaku sebagai bawaan sementara
+ * Titik awal dari panduan luar, bukan angka kebun Pagi Farm (arahan Muhammad, 25 Des 2026). Berlaku sebagai bawaan sementara
  * untuk sayuran yang batasnya belum diisi, dan tidak pernah ditulis ke database. Begitu kebun menyimpan angkanya sendiri,
  * angka itu yang dipakai. Kale dan mint sengaja tidak ada karena angkanya tidak ditemukan.
  */

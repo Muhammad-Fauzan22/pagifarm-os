@@ -36,12 +36,12 @@ export const SetupOwnerPage: React.FC = () => {
       <Card className="w-full max-w-md space-y-5">
         <div className="flex flex-col items-center text-center space-y-2">
           <div className="w-24 h-24 rounded-2xl bg-white ring-1 ring-line flex items-center justify-center overflow-hidden">
-            <img src="/assets/pagifarm-logo.webp" className="w-full h-full object-contain" alt="Logo PagiFarm" />
+            <img src="/assets/pagifarm-logo.webp" className="w-full h-full object-contain" alt="Logo Pagi Farm" />
           </div>
           <div>
             <h1 className="text-xl font-bold text-forest">Siapkan Akun Pemilik</h1>
             <p className="text-xs text-ink-muted">
-              Pengaturan pertama PagiFarm OS · Tidak ada kata sandi bawaan di dalam kode.
+              Pengaturan pertama Pagi Farm OS · Tidak ada kata sandi bawaan di dalam kode.
             </p>
           </div>
         </div>

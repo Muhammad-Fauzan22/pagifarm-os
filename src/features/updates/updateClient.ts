@@ -102,6 +102,6 @@ export async function activateUpdate(){
  activationTimer=setTimeout(()=>failed('Pembaruan belum terkonfirmasi. Tutup aplikasi setelah menyimpan pekerjaan, lalu buka kembali.'),15000);
  try{
   const reply=await message(waiting,{type:'PF_ACTIVATE_RELEASE',revision:release.revision}) as {ok?:boolean;reason?:string};
-  if(!reply?.ok)failed(reply?.reason==='other-windows'?'Tutup jendela PagiFarm OS lain pada perangkat ini, lalu coba lagi.':'Pembaruan belum dapat dipasang. Coba lagi.');
+  if(!reply?.ok)failed(reply?.reason==='other-windows'?'Tutup jendela Pagi Farm OS lain pada perangkat ini, lalu coba lagi.':'Pembaruan belum dapat dipasang. Coba lagi.');
  }catch(e){failed(e instanceof Error?e.message:'Pembaruan belum dapat dipasang.');}
 }

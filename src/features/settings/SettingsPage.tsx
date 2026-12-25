@@ -111,7 +111,7 @@ export const SettingsPage: React.FC = () => {
 
       <Card className="space-y-3">
         <h2 className="text-base font-semibold text-ink">Instal Aplikasi</h2>
-        <p className="text-sm text-ink-secondary">Tambahkan PagiFarm OS ke layar utama tanpa toko aplikasi.</p>
+        <p className="text-sm text-ink-secondary">Tambahkan Pagi Farm OS ke layar utama tanpa toko aplikasi.</p>
         <InstallAppButton />
       </Card>
       <UpdateSettings /></>}
@@ -127,7 +127,7 @@ export const SettingsPage: React.FC = () => {
             <h2 className="text-base font-semibold text-ink">Tempat data disimpan</h2>
           </div>
           <Badge tone={dataMode === 'demo' ? 'warning' : 'success'}>
-            {dataMode === 'demo' ? 'Data contoh' : appEnv.appEnv==='staging'?'Server uji coba':'Server PagiFarm'}
+            {dataMode === 'demo' ? 'Data contoh' : appEnv.appEnv==='staging'?'Server uji coba':'Server Pagi Farm'}
           </Badge>
         </div>
         <p className="text-sm text-ink-secondary">{dataMode === 'demo' ? 'Aplikasi memakai data contoh yang hanya tersimpan di perangkat ini.' : supa.message}</p>

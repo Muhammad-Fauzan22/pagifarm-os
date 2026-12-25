@@ -31,6 +31,6 @@ it('service worker selalu menampilkan pemberitahuan dan menolak tautan keluar',a
  new Function('self','caches',readFileSync('public/sw.js','utf8'))(self,{});
  const waits:Promise<unknown>[]=[],waitUntil=(p:Promise<unknown>)=>waits.push(p);
  on.push({data:{json:()=>({title:'Tugas',body:'Cek',link:'//jahat.id'})},waitUntil});on.push({data:{json:()=>{throw Error();}},waitUntil});await Promise.all(waits);
- expect(shown).toHaveBeenNthCalledWith(1,'Tugas',expect.objectContaining({data:{link:'/notifikasi'}}));expect(shown).toHaveBeenNthCalledWith(2,'PagiFarm',expect.anything());
+ expect(shown).toHaveBeenNthCalledWith(1,'Tugas',expect.objectContaining({data:{link:'/notifikasi'}}));expect(shown).toHaveBeenNthCalledWith(2,'Pagi Farm',expect.anything());
  on.notificationclick({notification:{close:vi.fn(),data:{link:'/tugas'}},waitUntil});await Promise.all(waits);expect(opened).toHaveBeenCalledWith('/tugas');
 });

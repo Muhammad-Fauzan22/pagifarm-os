@@ -36,7 +36,7 @@ async function handle(req){
   }
   if(body.action==='test'){
    const d=await rpc('pf_push_mine',{p_user,p_endpoint:endpoint});if(!d)throw new Stop('Perangkat ini belum terdaftar. Matikan lalu aktifkan lagi.',404);
-   if(await push(d,{title:'Notifikasi PagiFarm aktif',body:'Pengingat tugas dan arahan akan muncul seperti ini.',link:'/notifikasi',tag:'contoh'},await keys(),SUBJECT).catch(failed)!=='ok')throw new Stop('Contoh belum terkirim. Matikan lalu aktifkan lagi.',502);
+   if(await push(d,{title:'Notifikasi Pagi Farm aktif',body:'Pengingat tugas dan arahan akan muncul seperti ini.',link:'/notifikasi',tag:'contoh'},await keys(),SUBJECT).catch(failed)!=='ok')throw new Stop('Contoh belum terkirim. Matikan lalu aktifkan lagi.',502);
    return reply({result:true});
   }
   throw new Stop('Perintah tidak dikenal.');

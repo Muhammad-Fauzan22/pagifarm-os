@@ -605,7 +605,7 @@ export const FarmMapPage: React.FC = () => {
                   {isRaw ? (
                     <img
                       src="/assets/denah-asli-bogor.webp"
-                      alt="Denah asli kebun PagiFarm Bogor"
+                      alt="Denah asli kebun Pagi Farm Bogor"
                       width={MAP_CANVAS_WIDTH}
                       height={MAP_RAW_HEIGHT}
                       className="absolute inset-0 w-full h-full object-contain pointer-events-none"
@@ -1342,7 +1342,7 @@ export const FarmMapPage: React.FC = () => {
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold text-ink">
-                  Referensi visual: Denah Kebun PagiFarm Bogor
+                  Referensi visual: Denah Kebun Pagi Farm Bogor
                 </span>
                 <Button
                   size="sm"
@@ -1356,7 +1356,7 @@ export const FarmMapPage: React.FC = () => {
                 <div className="overflow-hidden rounded-lg border border-line bg-white">
                   <img
                     src="/assets/denah-kebun-pagifarm.jpg"
-                    alt="Denah Kebun PagiFarm Bogor beserta legenda jumlah lubang tanam"
+                    alt="Denah Kebun Pagi Farm Bogor beserta legenda jumlah lubang tanam"
                     className="w-full h-auto block"
                     loading="lazy"
                   />

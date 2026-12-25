@@ -1,5 +1,5 @@
 /**
- * PagiFarm OS — DTCG-compatible Three-Tier Design Token Schema
+ * Pagi Farm OS — DTCG-compatible Three-Tier Design Token Schema
  *
  * Tier 1: Primitive tokens (raw OKLCH values, spacing, fluid type scale, radii, motion)
  * Tier 2: Semantic tokens (role-based light & dark surfaces, text, borders, status, focus)

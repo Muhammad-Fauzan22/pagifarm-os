@@ -15,7 +15,7 @@ export function UploadPhoto({onDone,label='Unggah foto'}:{onDone:(url:string)=>v
  return <div className="space-y-2">
   <label className={'inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-input bg-forest px-4 text-sm font-medium text-on-brand focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-forest '+(busy?'opacity-60':'')}><Upload className="h-4 w-4"/>{busy?'Mengunggah…':label}
    <input type="file" accept="image/jpeg,image/png,image/webp,image/heic" className="sr-only" disabled={busy} onChange={e=>{void pick(e.target.files?.[0]);e.target.value='';}}/></label>
-  <p className="text-xs text-ink-secondary">Pakai foto milik PagiFarm atau yang sudah diizinkan. Ukurannya diperkecil otomatis.</p>
+  <p className="text-xs text-ink-secondary">Pakai foto milik Pagi Farm atau yang sudah diizinkan. Ukurannya diperkecil otomatis.</p>
   {error&&<ErrorBanner message={error}/>}</div>;
 }
 export function PhotoPicker({open,title='Pilih foto',onClose,onPick}:{open:boolean;title?:string;onClose:()=>void;onPick:(url:string,label:string)=>void|Promise<void>}){

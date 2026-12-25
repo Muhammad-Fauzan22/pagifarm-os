@@ -17,7 +17,7 @@ export interface AiProvider {
 
 /**
  * Provider AI nonaktif secara default.
- * Aplikasi PagiFarm OS berfungsi penuh tanpa API AI.
+ * Aplikasi Pagi Farm OS berfungsi penuh tanpa API AI.
  */
 export class DisabledAiProvider implements AiProvider {
   async summarize(_req: AiSummaryRequest): Promise<AiSummaryResponse> {

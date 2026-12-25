@@ -72,7 +72,7 @@ try{
  await a.getByRole('button',{name:'Periksa Pembaruan',exact:true}).click();
  await notice(a).waitFor({timeout:15000});
  const other=await A.context.newPage();await settings(other);await version(other,'2.1.4');
- await apply(a).click();await notice(a).getByText('Tutup jendela PagiFarm OS lain pada perangkat ini, lalu coba lagi.',{exact:true}).waitFor();
+ await apply(a).click();await notice(a).getByText('Tutup jendela Pagi Farm OS lain pada perangkat ini, lalu coba lagi.',{exact:true}).waitFor();
  await other.close();
  await apply(a).click();await version(a,'2.1.5');
  await a.getByText('QA device-a',{exact:true}).first().waitFor({state:'attached'});

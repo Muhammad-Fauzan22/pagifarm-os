@@ -1,5 +1,5 @@
 /**
- * PagiFarm OS V3 — Batch 2: Helper Produksi Lapangan & Validasi Lampiran
+ * Pagi Farm OS V3 — Batch 2: Helper Produksi Lapangan & Validasi Lampiran
  * - Monitoring: menerima png, jpg, jpeg, pdf, doc, docx (maks. 5 MB)
  * - Temuan    : menerima foto png, jpg, jpeg (maks. 5 MB)
  * - Panen     : input langsung kg (Grade A, Grade B, Off Grade, Rompesan)

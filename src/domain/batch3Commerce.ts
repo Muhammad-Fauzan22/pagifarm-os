@@ -1,5 +1,5 @@
 /**
- * PagiFarm OS V3 — Batch 3: Operasional & Komersial Terpadu
+ * Pagi Farm OS V3 — Batch 3: Operasional & Komersial Terpadu
  * - Persediaan editable (total harga, delta, kekurangan)
  * - Pembelian -> Pengeluaran otomatis sekali saja (idempoten)
  * - Dukungan dana pribadi / reimburse

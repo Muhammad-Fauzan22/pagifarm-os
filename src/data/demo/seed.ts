@@ -781,7 +781,7 @@ export function generateDemoDataset(todayJakarta: string = getJakartaToday()): D
     { id: 'inv-9', sku: 'NTP-005', name: 'Net Pot 5 cm', category: 'NET_POT', unit: 'pcs', openingBalance: 1500, currentStock: 1240, minStock: 500, storageLocation: 'Gudang Utara Rak C', supplierId: 'sup-4', purchasePriceIdr: 650 },
     { id: 'inv-10', sku: 'KMS-250', name: 'Plastik Gusset 250g', category: 'KEMASAN', unit: 'pack', openingBalance: 30, currentStock: 19, minStock: 10, storageLocation: 'Area Packing', supplierId: 'sup-2', purchasePriceIdr: 45000 },
     { id: 'inv-11', sku: 'KMS-500', name: 'Plastik Gusset 500g', category: 'KEMASAN', unit: 'pack', openingBalance: 20, currentStock: 7, minStock: 8, storageLocation: 'Area Packing', supplierId: 'sup-2', purchasePriceIdr: 52000 },
-    { id: 'inv-12', sku: 'KMS-LBL', name: 'Stiker Label PagiFarm', category: 'KEMASAN', unit: 'pcs', openingBalance: 2000, currentStock: 1150, minStock: 500, storageLocation: 'Area Packing', supplierId: 'sup-2', purchasePriceIdr: 250 },
+    { id: 'inv-12', sku: 'KMS-LBL', name: 'Stiker Label Pagi Farm', category: 'KEMASAN', unit: 'pcs', openingBalance: 2000, currentStock: 1150, minStock: 500, storageLocation: 'Area Packing', supplierId: 'sup-2', purchasePriceIdr: 250 },
     { id: 'inv-13', sku: 'KBR-H2O', name: 'Hidrogen Peroksida Food Grade', category: 'KEBERSIHAN', unit: 'botol', openingBalance: 10, currentStock: 6, minStock: 3, storageLocation: 'Gudang Utara Rak D', supplierId: 'sup-1', purchasePriceIdr: 48000 },
     { id: 'inv-14', sku: 'PMP-105', name: 'Pompa Celup 105W', category: 'POMPA', unit: 'pcs', openingBalance: 4, currentStock: 2, minStock: 2, storageLocation: 'Gudang Utara Rak E', supplierId: 'sup-3', purchasePriceIdr: 485000 },
     { id: 'inv-15', sku: 'SKC-VAL', name: 'Ball Valve PVC 1 inch', category: 'SUKU_CADANG', unit: 'pcs', openingBalance: 15, currentStock: 11, minStock: 5, storageLocation: 'Gudang Utara Rak E', supplierId: 'sup-3', purchasePriceIdr: 24000 },
@@ -1099,7 +1099,7 @@ export function generateDemoDataset(todayJakarta: string = getJakartaToday()): D
   // 16. Settings
   const settings: AppSettings = {
     id: 'default',
-    farmName: 'PagiFarm Bogor',
+    farmName: 'Pagi Farm Bogor',
     farmLocation: 'Bogor, Jawa Barat, Indonesia',
     approachingHarvestDays: 3,
     defaultSurvivalPct: 92,
@@ -1161,7 +1161,7 @@ export function generateDemoDataset(todayJakarta: string = getJakartaToday()): D
       action: 'SEED_DEMO_DATA',
       entityType: 'system',
       entityId: 'demo',
-      summary: 'Data simulasi awal PagiFarm OS berhasil dimuat ke penyimpanan lokal.',
+      summary: 'Data simulasi awal Pagi Farm OS berhasil dimuat ke penyimpanan lokal.',
       createdAt: nowIso,
     },
   ];

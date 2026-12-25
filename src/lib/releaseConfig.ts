@@ -9,8 +9,8 @@ export function validateReleaseConfig(env: BuildEnvironment, isHostedRelease: bo
   if ((isHostedRelease || env.VITE_APP_ENV === 'production') && mode !== 'supabase') {
     throw new Error('Build hosting/produksi wajib menentukan VITE_DATA_MODE=supabase. Mode demo hanya untuk pengembangan lokal.');
   }
-  if(env.VITE_APP_ENV==='staging'&&(mode!=='supabase'||env.VITE_SUPABASE_URL?.trim().replace(/\/$/,'')!=='https://zmojqmdkifpajdkwkvts.supabase.co'||!env.VITE_SUPABASE_PUBLISHABLE_KEY?.trim()))throw new Error('Build staging hanya boleh menggunakan proyek Supabase staging PagiFarm yang terverifikasi.');
-  if(env.VITE_APP_ENV==='production'&&env.VITE_SUPABASE_URL?.trim().replace(/\/$/,'')!=='https://fecttvtxbvdzgwmdwrbk.supabase.co')throw new Error('Build produksi wajib menggunakan proyek Supabase PagiFarm OS yang terverifikasi.');
+  if(env.VITE_APP_ENV==='staging'&&(mode!=='supabase'||env.VITE_SUPABASE_URL?.trim().replace(/\/$/,'')!=='https://zmojqmdkifpajdkwkvts.supabase.co'||!env.VITE_SUPABASE_PUBLISHABLE_KEY?.trim()))throw new Error('Build staging hanya boleh menggunakan proyek Supabase staging Pagi Farm yang terverifikasi.');
+  if(env.VITE_APP_ENV==='production'&&env.VITE_SUPABASE_URL?.trim().replace(/\/$/,'')!=='https://fecttvtxbvdzgwmdwrbk.supabase.co')throw new Error('Build produksi wajib menggunakan proyek Supabase Pagi Farm OS yang terverifikasi.');
   if (mode !== 'supabase') return;
   const url = env.VITE_SUPABASE_URL?.trim();
   const key = env.VITE_SUPABASE_PUBLISHABLE_KEY?.trim();

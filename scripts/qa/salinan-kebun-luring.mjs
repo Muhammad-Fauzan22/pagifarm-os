@@ -16,7 +16,7 @@ await c.route(u=>u.hostname.endsWith('supabase.co'),async r=>{const q=r.request(
  if(u.pathname.endsWith('/pagifarm-api'))return mode==='tolak'?js(401,{error:'Sesi tidak valid.'}):js(200,{user:me,version:7,snapshotAt:new Date().toISOString(),data});
  if(u.pathname.startsWith('/auth/v1/user'))return js(200,user);if(u.pathname.startsWith('/auth/v1/token'))return js(200,session);if(u.pathname.startsWith('/auth/v1/logout'))return r.fulfill({status:204,headers:cors});return js(200,[]);});
 const p=await c.newPage(),errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,150)));
-const text=()=>p.locator('body').innerText(),login=()=>p.getByText('Masuk ke PagiFarm OS').count();
+const text=()=>p.locator('body').innerText(),login=()=>p.getByText('Masuk ke Pagi Farm OS').count();
 const copy=()=>p.evaluate(()=>new Promise(res=>{const o=indexedDB.open('PagiFarmOS_SalinanKebun');o.onerror=()=>res(null);o.onsuccess=()=>{const d=o.result;if(!d.objectStoreNames.contains('copies')){d.close();return res(null);}const g=d.transaction('copies').objectStore('copies').get('salinan');g.onsuccess=()=>{d.close();res(g.result??null);};g.onerror=()=>{d.close();res(null);};};}));
 const signIn=async()=>{await p.goto(base+'/login');await p.evaluate(([k,v])=>localStorage.setItem(k,v),[key,JSON.stringify(session)]);await p.goto(base+'/');await p.getByText('Kerjakan sekarang').waitFor({timeout:15000});await p.waitForTimeout(700);};
 await signIn();const s=await copy();

@@ -1,5 +1,5 @@
 /**
- * PagiFarm OS — Governed Design System Primitives
+ * Pagi Farm OS — Governed Design System Primitives
  *
  * Design rationale:
  *   - Composed exclusively from DTCG semantic/component tokens in tokens.css & tokens.ts.

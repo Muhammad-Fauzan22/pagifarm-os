@@ -1,4 +1,4 @@
-// PagiFarm OS — build-versioned cache, static public assets only.
+// Pagi Farm OS — build-versioned cache, static public assets only.
 // Install does not replace a running tab; explicit single-window approval activates an update.
 const CACHE_NAME = 'pagifarm-shell-__PAGIFARM_RELEASE__';
 const RELEASE = /* GENERATED_RELEASE */ null;
@@ -37,7 +37,7 @@ self.addEventListener('message', event => {
 const localPath=v=>typeof v==='string'&&/^\/(?![\/\\])/.test(v)?v:'/notifikasi';
 self.addEventListener('push', event => {
   let m={};try{m=event.data?.json()??{};}catch{/* isi rusak tetap ditampilkan sebagai pemberitahuan umum */}
-  event.waitUntil(self.registration.showNotification(String(m.title||'PagiFarm'),{
+  event.waitUntil(self.registration.showNotification(String(m.title||'Pagi Farm'),{
     body:String(m.body||'Ada pemberitahuan baru.'),tag:m.tag?String(m.tag):undefined,icon:'/icons/icon-192.png',badge:'/icons/icon-192.png',lang:'id',data:{link:localPath(m.link)}
   }));
 });

@@ -22,8 +22,8 @@ export async function createBackup():Promise<BackupFile>{
 /** Membuka kembali isi file dan memastikan tidak ada yang berubah. Tidak menulis apa pun ke aplikasi. */
 export async function inspectBackup(text:string):Promise<BackupSummary>{
  let file:BackupFile;
- try{file=JSON.parse(text);}catch{throw new Error('File ini rusak atau bukan cadangan PagiFarm.');}
- if(file?.format!=='pagifarm-cadangan'||file.formatVersion!==1||!file.data||typeof file.data!=='object'||!Object.values(file.data).every(Array.isArray))throw new Error('File ini bukan cadangan PagiFarm.');
+ try{file=JSON.parse(text);}catch{throw new Error('File ini rusak atau bukan cadangan Pagi Farm.');}
+ if(file?.format!=='pagifarm-cadangan'||file.formatVersion!==1||!file.data||typeof file.data!=='object'||!Object.values(file.data).every(Array.isArray))throw new Error('File ini bukan cadangan Pagi Farm.');
  if(await sha256(JSON.stringify(file.data))!==file.checksum)throw new Error('Isi file berubah atau terpotong. Unduh cadangan baru.');
  const rows=Object.values(file.data);
  return {takenAt:file.takenAt,tables:rows.filter(r=>r.length).length,records:rows.reduce((n,r)=>n+r.length,0)};

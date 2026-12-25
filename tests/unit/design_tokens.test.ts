@@ -45,7 +45,7 @@ function contrastRatio(fg: OklchColor, bg: OklchColor): number {
   return (lighter + 0.05) / (darker + 0.05);
 }
 
-describe('PagiFarm OS Design System Tokens (WCAG & Geometry)', () => {
+describe('Pagi Farm OS Design System Tokens (WCAG & Geometry)', () => {
   (['light', 'dark'] as const).forEach((mode) => {
     const palette = semanticColors[mode];
 

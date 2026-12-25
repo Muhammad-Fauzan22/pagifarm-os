@@ -18,7 +18,7 @@ describe('Build guard', () => {
   });
   it('requires a valid public configuration for release', () => {
     expect(() => validateReleaseConfig(configured, true)).not.toThrow();
-    expect(() => validateReleaseConfig({...configured,VITE_APP_ENV:'production'}, true)).toThrow('PagiFarm OS');
+    expect(() => validateReleaseConfig({...configured,VITE_APP_ENV:'production'}, true)).toThrow('Pagi Farm OS');
     expect(() => validateReleaseConfig({...configured,VITE_APP_ENV:'production',VITE_SUPABASE_URL:'https://fecttvtxbvdzgwmdwrbk.supabase.co'}, true)).not.toThrow();
     expect(() => validateReleaseConfig({ VITE_DATA_MODE: 'supabase' }, true)).toThrow('wajib');
     expect(() => validateReleaseConfig({ ...configured, VITE_SUPABASE_URL: 'http://test-project.supabase.co' }, true)).toThrow('HTTPS');
@@ -38,7 +38,7 @@ describe('Cloud boundary', () => {
   it('whitelists settings and staff fields including required role data', () => {
     expect(projectStaff({ id:'1', role:'OWNER', email:'local@example.invalid', passwordHash:'no', futureToken:'no' })).toEqual({ id:'1', role:'OWNER', email:'local@example.invalid' });
     expect(projectStaff({ id:'1', role:'OWNER', email:'local@example.invalid', mustChangePassword:true },false)).toEqual({ id:'1',role:'OWNER' });
-    expect(projectSharedSettings({ id:'s', farmName:'PagiFarm', defaultLossPct:0, financeSalary:[1], privateToken:'no' })).toEqual({ id:'s',farmName:'PagiFarm',defaultLossPct:0 });
+    expect(projectSharedSettings({ id:'s', farmName:'Pagi Farm', defaultLossPct:0, financeSalary:[1], privateToken:'no' })).toEqual({ id:'s',farmName:'Pagi Farm',defaultLossPct:0 });
   });
   it('rejects oversized UTF-8 even without content-length', async () => {
     const raw = JSON.stringify({command:'test',args:['🥬'.repeat(MAX_REQUEST_BYTES/4)]});

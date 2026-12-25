@@ -1,5 +1,5 @@
 /**
- * PagiFarm OS V3 — Batch 4: Pelatihan/Bisdev, Pengumuman Owner & Arsip Pasca-Ekspor
+ * Pagi Farm OS V3 — Batch 4: Pelatihan/Bisdev, Pengumuman Owner & Arsip Pasca-Ekspor
  */
 
 import { calculateTrainingEventAllocation } from './v3Contracts';

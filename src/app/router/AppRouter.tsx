@@ -67,7 +67,7 @@ export const AppRouter: React.FC = () => {
     return (
       <div className="min-h-screen flex items-center justify-center bg-canvas p-4">
         <Card className="max-w-lg w-full space-y-3">
-          <h1 className="text-xl font-semibold text-forest">Konfigurasi PagiFarm Diperlukan</h1>
+          <h1 className="text-xl font-semibold text-forest">Konfigurasi Pagi Farm Diperlukan</h1>
           <p className="text-sm text-ink-secondary">
             {supaStatus.message}
           </p>
@@ -87,7 +87,7 @@ export const AppRouter: React.FC = () => {
   if (!isReady) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-canvas">
-        <LoadingState label="Menyiapkan PagiFarm OS..." />
+        <LoadingState label="Menyiapkan Pagi Farm OS..." />
       </div>
     );
   }

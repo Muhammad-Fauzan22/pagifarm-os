@@ -17,7 +17,7 @@ const supabaseUrl = (import.meta.env.VITE_SUPABASE_URL ?? '').trim();
 const supabasePublishableKey = (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ?? '').trim();
 
 export const appEnv: AppEnv = {
-  appName: import.meta.env.VITE_APP_NAME || 'PagiFarm OS',
+  appName: import.meta.env.VITE_APP_NAME || 'Pagi Farm OS',
   appEnv: import.meta.env.VITE_APP_ENV || 'development',
   dataMode,
   supabaseUrl,

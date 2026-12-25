@@ -11,8 +11,8 @@ export function detectInstallPlatform(userAgent: string, touchPoints = 0): Insta
 }
 export function installGuidance(platform: InstallPlatform): string {
   switch (platform) {
-    case 'ios': return 'Buka PagiFarm OS di Safari. Ketuk Bagikan (ikon kotak dengan panah ke atas), pilih Tambah ke Layar Utama, aktifkan “Buka sebagai App Web” bila tersedia, lalu ketuk Tambah. Jika opsi tidak terlihat, gulir menu Bagikan atau pilih Edit Tindakan.';
-    case 'android': return 'Buka PagiFarm OS di Chrome. Ketuk menu titik tiga, pilih Instal aplikasi atau Tambahkan ke layar utama, lalu konfirmasi Instal. Jika opsi belum tersedia, muat ulang halaman dan coba lagi.';
+    case 'ios': return 'Buka Pagi Farm OS di Safari. Ketuk Bagikan (ikon kotak dengan panah ke atas), pilih Tambah ke Layar Utama, aktifkan “Buka sebagai App Web” bila tersedia, lalu ketuk Tambah. Jika opsi tidak terlihat, gulir menu Bagikan atau pilih Edit Tindakan.';
+    case 'android': return 'Buka Pagi Farm OS di Chrome. Ketuk menu titik tiga, pilih Instal aplikasi atau Tambahkan ke layar utama, lalu konfirmasi Instal. Jika opsi belum tersedia, muat ulang halaman dan coba lagi.';
     default: return 'Di Chrome atau Edge, gunakan ikon instal di bilah alamat atau menu browser (Instal halaman sebagai aplikasi / Apps). Jika tidak tersedia, buka situs langsung di browser yang mendukung instalasi.';
   }
 }

@@ -1,6 +1,6 @@
 import { DEFAULT_PAGE_GUIDES } from './pageGuides';
 /**
- * PagiFarm OS V3 — Batch 1: Dynamic Master Options, Panduan Kontekstual & Waktu Submit Otomatis
+ * Pagi Farm OS V3 — Batch 1: Dynamic Master Options, Panduan Kontekstual & Waktu Submit Otomatis
  * Disimpan sebagai key opsional di state aplikasi / pf_runtime_state.payload
  * tanpa mengubah skema migrasi SQL 0000–0005.
  */

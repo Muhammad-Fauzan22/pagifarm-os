@@ -1,5 +1,5 @@
 /**
- * PagiFarm OS V3 — Kontrak Logika Bisnis Murni (Real-Data Aligned)
+ * Pagi Farm OS V3 — Kontrak Logika Bisnis Murni (Real-Data Aligned)
  * - Satuan berat internal: integer gram (ditampilkan sebagai kg)
  * - Satuan uang internal : integer IDR (tanpa float untuk alokasi bagi hasil)
  * - Bebas efek samping agar aman dipakai di klien, server/api.mjs, dan Edge Function
